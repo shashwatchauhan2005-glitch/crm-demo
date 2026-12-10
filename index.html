@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>WhatsApp CRM</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo" aria-hidden="true">✦</span><strong id="business">CRM</strong></div>
+  <nav id="nav" aria-label="Sections">
+    <button data-tab="overview">Overview</button>
+    <button data-tab="inbox">Inbox</button>
+    <button data-tab="pipeline">Pipeline</button>
+    <button data-tab="followups">Follow-ups</button>
+    <button data-tab="campaigns">Campaigns</button>
+    <button data-tab="answers">Answers</button>
+  </nav>
+  <div id="demo" hidden>
+    <span id="clock"></span>
+    <button data-act="guide" class="accent">Try this</button>
+    <button data-act="advance" data-hours="24">Skip 24 hours</button>
+    <button data-act="reset">Reset demo</button>
+  </div>
+</header>
+<aside id="guide" hidden aria-labelledby="guidetitle">
+  <div class="row"><h2 id="guidetitle">Try this demo</h2><button data-act="closeguide" aria-label="Close guide">✕</button></div>
+  <p>You play the customer on the phone, and the CRM replies. Nothing is sent to real WhatsApp.</p>
+  <ol>
+    <li data-step="1"><b>A customer enquires.</b><span>Watch the bot ask for their project and budget, answer the price question and note a visit day.</span><button data-act="play">Play the chat</button></li>
+    <li data-step="2"><b>Book the visit.</b><span>In <i>Details</i>, pick a date a few days ahead and click <i>Confirm visit</i>. A reminder is scheduled for the day before.</span><button data-act="opendetails">Open Details</button></li>
+    <li data-step="3"><b>Ask for a discount.</b><span>The bot hands the chat to a person instead of promising a price.</span><button data-act="discount">Try it</button></li>
+    <li data-step="4"><b>Jump ahead a day.</b><span>Customers who went quiet get a follow-up. Check the <i>Follow-ups</i> tab.</span><button data-act="advance" data-hours="24">Skip 24 hours</button></li>
+    <li data-step="5"><b>Send an offer.</b><span>In <i>Campaigns</i>, only customers who opted in receive it.</span><button data-tab="campaigns">Open Campaigns</button></li>
+  </ol>
+  <small>Reset demo puts everything back to the start.</small>
+</aside>
+
+<main id="overview">
+  <div class="wrap">
+    <h1>Overview</h1>
+    <p class="lead" id="overviewlead"></p>
+    <div id="tiles" class="tiles"></div>
+    <div class="charts">
+      <section class="card chart"><h2>New leads per day, last 7 days</h2><div id="daychart"></div></section>
+      <section class="card chart"><h2>Leads by stage</h2><div id="stagechart"></div></section>
+    </div>
+    <details class="numbers"><summary>Show these numbers as a table</summary><div id="numbers"></div></details>
+  </div>
+</main>
+
+<main id="inbox" hidden data-view="chat">
+  <div id="mtabs" role="tablist" aria-label="Inbox panels">
+    <button data-view="list">Chats</button><button data-view="chat">Conversation</button><button data-view="phone">Customer's phone</button><button data-view="details">Details</button>
+  </div>
+  <section id="list" aria-label="Customers"></section>
+  <section id="chat">
+    <div id="chathead"></div>
+    <div id="thread" class="thread" aria-live="polite"></div>
+    <div id="composer"></div>
+  </section>
+  <aside id="details"></aside>
+  <section id="phone" hidden aria-label="Simulated customer phone">
+    <div class="device">
+      <div class="statusbar"><span id="phonetime">9:41</span><span class="notch" aria-hidden="true"></span><span aria-hidden="true">●●● ▮</span></div>
+      <div class="wahead"><span aria-hidden="true">‹</span><span id="phoneavatar" class="avatar sm"></span><div><b id="phonename">Customer</b><small>Chat with the business</small></div></div>
+      <div id="phonethread" class="thread"></div>
+      <div id="chips" aria-label="Quick messages to try"></div>
+      <form id="phoneform"><input name="text" aria-label="Message as the customer" placeholder="Message" autocomplete="off" maxlength="2000" required><button class="send" aria-label="Send">➤</button></form>
+    </div>
+    <div class="phonefoot"><small id="phonewho">Simulated WhatsApp</small><button data-act="newcustomer">New customer</button></div>
+  </section>
+</main>
+
+<main id="pipeline" hidden><div id="stats"></div><div id="board"></div></main>
+
+<main id="followups" hidden>
+  <div class="wrap">
+  <h1>Follow-ups</h1>
+  <p class="lead">The first nudge goes out after 20 hours, while a normal message is still allowed. The second goes after 3 days, only to customers who opted in. A reply cancels both.</p>
+  <div id="followuplist"></div>
+  </div>
+</main>
+
+<main id="campaigns" hidden>
+  <div class="wrap">
+  <h1>Campaigns</h1>
+  <form id="campaignform" class="card">
+    <label>Campaign name<input name="name" maxlength="100" required placeholder="December offer"></label>
+    <label>Message template<select name="template"></select></label>
+    <label>Send to<select name="audience"></select></label>
+    <div id="preview"></div>
+    <button class="primary">Send campaign</button>
+  </form>
+  <div id="campaignlist"></div>
+  </div>
+</main>
+
+<main id="answers" hidden>
+  <div class="wrap">
+  <h1>Answers</h1>
+  <p class="lead" id="aimode"></p>
+  <div id="answerlist"></div>
+  <h2>Add an answer</h2>
+  <form class="card answer" data-id=""><label>Topic<input name="question" maxlength="200" required></label><label>Keywords, separated by commas<input name="keywords" maxlength="300" required></label><label>Approved answer<textarea name="answer" maxlength="700" required></textarea></label><div><button class="primary">Add answer</button></div></form>
+  </div>
+</main>
+
+
+<div id="tip" role="tooltip" hidden></div>
+<div id="toast" role="status"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
